@@ -1,5 +1,4 @@
 import { Stack } from 'expo-router';
-import { useEffect, useState } from 'react';
 import { Dimensions, FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 const { width, height } = Dimensions.get('window');
@@ -17,21 +16,7 @@ const interestratedata = [
     { id: "10", image: require("../../assets/china.png"), country: "China", buy: "1.725", sell: "2.234" },
 ];
 
-export default function ExchangeRate({ clicksearch }) {
-
-    function getCurrentTime() {
-        const now = new Date();
-        const hours = String(now.getHours()).padStart(2, "0");
-        const minutes = String(now.getMinutes()).padStart(2, "0");
-        return `${hours}:${minutes}`;
-    }
-    const [time, setTime] = useState(getCurrentTime());
-
-    useEffect(() => {
-        setInterval(() => {
-            setTime(getCurrentTime());
-        }, 1000);
-    }, []);
+export default function ExchangeRate({ time, clicksearch }) {
 
     return (
         <>

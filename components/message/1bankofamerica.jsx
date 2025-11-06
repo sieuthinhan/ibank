@@ -1,24 +1,10 @@
 import { Stack } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Dimensions, FlatList, Image, Pressable, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 const { width, height } = Dimensions.get('window');
 
-export default function Bankofamerica({ clickmessage, clicklanguage, clickexchangerate, clickhome, clicksearch, clickbranch, clickinterestrate }) {
-
-    function getCurrentTime() {
-        const now = new Date();
-        const hours = String(now.getHours()).padStart(2, "0");
-        const minutes = String(now.getMinutes()).padStart(2, "0");
-        return `${hours}:${minutes}`;
-    }
-    const [time, setTime] = useState(getCurrentTime());
-
-    useEffect(() => {
-        setInterval(() => {
-            setTime(getCurrentTime());
-        }, 1000);
-    }, []);
+export default function Bankofamerica({ time, clickmessage, clicklanguage, clickexchangerate, clickhome, clicksearch, clickbranch, clickinterestrate }) {
 
     const [boadata, setboadata] = useState([
         { id: "1", date: "8/10/2018", boamess: "Did you attempt transaction on debit card ending in 0000 at Mechan1 in NJ for $1,200? Reply YES or NO", reply: "Yes" },

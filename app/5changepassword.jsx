@@ -1,54 +1,47 @@
 import { Stack } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Dimensions, Image, Pressable, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 const { width, height } = Dimensions.get('window');
 
-export default function Changepassword({ clicksuccess, setpassword, clicksend }) {
+export default function Changepassword({ time, clicksuccess, setpassword, clicksend, newpass, setnewpass, confirm, setconfirm }) {
 
     const [select, setselect] = useState(false)
-    const [newpass, setnewpass] = useState("")
-    const [confirm, setconfirm] = useState("")
+    
     const [secure1, setsecure1] = useState(true)
     const [secure2, setsecure2] = useState(true)
 
     const New = () => {
         setselect(true)
     }
-    const Con = () => {
-        setselect(false)
-    }
-
-    const Select = () => {
-        setselect(!select)
-    }
-
     const handleSpaceNew = () => {
         setnewpass(() => {
             return newpass + " ";
         });
+    };
+    const handlePressNew = (txt) => {
+        setnewpass(() => {
+            return newpass + txt;
+        });
+    };
+    const handleDeleteNew = () => {
+        setnewpass(() => {
+            if (newpass.length > 0) return newpass.slice(0, -1);
+            return newpass;
+        });
+    };
+
+    const Con = () => {
+        setselect(false)
     };
     const handleSpaceCon = () => {
         setconfirm(() => {
             return confirm + " ";
         });
     };
-
-    const handlePressNew = (txt) => {
-        setnewpass(() => {
-            return newpass + txt;
-        });
-    };
     const handlePressCon = (txt) => {
         setconfirm(() => {
             return confirm + txt;
-        });
-    };
-
-    const handleDeleteNew = () => {
-        setnewpass(() => {
-            if (newpass.length > 0) return newpass.slice(0, -1);
-            return newpass;
         });
     };
     const handleDeleteCon = () => {
@@ -57,6 +50,10 @@ export default function Changepassword({ clicksuccess, setpassword, clicksend })
             return confirm;
         });
     };
+
+    const Select = () => {
+        setselect(!select)
+    }
 
     const handleChange = () => {
         if (newpass == confirm) {
@@ -72,20 +69,6 @@ export default function Changepassword({ clicksuccess, setpassword, clicksend })
     const clickeye2 = () => {
         setsecure2(!secure2)
     }
-
-    function getCurrentTime() {
-        const now = new Date();
-        const hours = String(now.getHours()).padStart(2, "0");
-        const minutes = String(now.getMinutes()).padStart(2, "0");
-        return `${hours}:${minutes}`;
-    }
-    const [time, setTime] = useState(getCurrentTime());
-
-    useEffect(() => {
-        setInterval(() => {
-            setTime(getCurrentTime());
-        }, 1000);
-    }, []);
 
     return (
         <>

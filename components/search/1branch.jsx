@@ -1,5 +1,5 @@
 import { Stack } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Dimensions, FlatList, Image, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 const { width, height } = Dimensions.get('window');
@@ -12,21 +12,7 @@ const branchdata = [
     { id: "5", image: require("../../assets/location.png"), name: "Bank 1656 Union Street", distance: "30m" },
 ];
 
-export default function Branch({ clicksearch }) {
-
-    function getCurrentTime() {
-        const now = new Date();
-        const hours = String(now.getHours()).padStart(2, "0");
-        const minutes = String(now.getMinutes()).padStart(2, "0");
-        return `${hours}:${minutes}`;
-    }
-    const [time, setTime] = useState(getCurrentTime());
-
-    useEffect(() => {
-        setInterval(() => {
-            setTime(getCurrentTime());
-        }, 1000);
-    }, []);
+export default function Branch({ time, clicksearch }) {
 
     const [search, setsearch] = useState("")
     const clickx = () => {
@@ -86,6 +72,31 @@ export default function Branch({ clicksearch }) {
                         />
                     </View>
 
+                    <Image
+                        source={require("../../assets/location.png")}
+                        style={{ width: 24, height: 24, position: "absolute", top: "18%", left: "6%" }}
+                    />
+                    <Image
+                        source={require("../../assets/location.png")}
+                        style={{ width: 24, height: 24, position: "absolute", top: "44%", left: "9%" }}
+                    />
+                    <Image
+                        source={require("../../assets/location.png")}
+                        style={{ width: 24, height: 24, position: "absolute", top: "25%", left: "65%" }}
+                    />
+                    <Image
+                        source={require("../../assets/location.png")}
+                        style={{ width: 24, height: 24, position: "absolute", top: "42%", left: "52%" }}
+                    />
+                    <Image
+                        source={require("../../assets/location.png")}
+                        style={{ width: 24, height: 24, position: "absolute", top: "48%", left: "80%" }}
+                    />
+                    <Image
+                        source={require("../../assets/gps.png")}
+                        style={{ width: 30, height: 30, position: "absolute", top: "34%", left: "35%" }}
+                    />
+
                     <View style={styles.signin3}>
                         <View style={{
                             backgroundColor: "#BCBCBC80",
@@ -99,7 +110,7 @@ export default function Branch({ clicksearch }) {
                         />
 
                         <View style={{ borderColor: "#BFBFBF", borderRadius: 15, borderWidth: 1, width: "100%", padding: 10, flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
-                            <View style={{ flexDirection: "row", gap: 10, alignItems: "center"}}>
+                            <View style={{ flexDirection: "row", gap: 10, alignItems: "center" }}>
                                 <Image
                                     source={require("../../assets/search.png")}
                                     style={{ width: 16, height: 16 }}

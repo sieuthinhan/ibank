@@ -1,38 +1,16 @@
 import { Stack } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Dimensions, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 const { width, height } = Dimensions.get('window');
 
-const data = [
-    { id: '1', title: 'Account and Card', image: require("../assets/wallet.png") },
-    { id: '2', title: "Transfer", image: require("../assets/transfer.png") },
-    { id: '3', title: 'Withdraw', image: require("../assets/withdraw.png") },
-    { id: '4', title: 'Mobile prepaid', image: require("../assets/mobilebanking.png") },
-    { id: '5', title: 'Pay the bill', image: require("../assets/bill.png") },
-    { id: '6', title: 'Save online', image: require("../assets/save.png") },
-    { id: '7', title: 'Credit card', image: require("../assets/creditcard.png") },
-    { id: '8', title: 'Transaction report', image: require("../assets/file.png") },
-    { id: '9', title: 'Beneficiary', image: require("../assets/contact.png") },
-];
+export default function Setting({ clickrepass, clickai, time, clickhome, clicktransfer, clicklanguage, clicksearch, clickmessage, handleselect, select, sethome, clicksignin }) {
 
-export default function Setting({ clickhome, clicktransfer, clicklanguage, clicksearch, clickmessage, handleselect, select, sethome }) {
+    const [logout, setlogout] = useState(false)
 
-    function getCurrentTime() {
-        const now = new Date();
-        const hours = String(now.getHours()).padStart(2, "0");
-        const minutes = String(now.getMinutes()).padStart(2, "0");
-        return `${hours}:${minutes}`;
+    const clicklogout = () => {
+        setlogout(!logout)
     }
-    const [time, setTime] = useState(getCurrentTime());
-
-    useEffect(() => {
-        setInterval(() => {
-            setTime(getCurrentTime());
-        }, 1000);
-    }, []);
-
-
 
     return (
         <>
@@ -88,6 +66,7 @@ export default function Setting({ clickhome, clicktransfer, clicklanguage, click
                             <TouchableOpacity
                                 activeOpacity={0.6}
                                 style={{ width: "100%", flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingBottom: 10, borderBottomColor: "#ECECEC", borderBottomWidth: 1 }}
+                                onPress={clickrepass}
                             >
                                 <Text style={{ color: "#343434", fontSize: 16, fontWeight: "bold" }}>Password</Text>
 
@@ -125,6 +104,7 @@ export default function Setting({ clickhome, clicktransfer, clicklanguage, click
                             <TouchableOpacity
                                 activeOpacity={0.6}
                                 style={{ width: "100%", flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingBottom: 10, borderBottomColor: "#ECECEC", borderBottomWidth: 1 }}
+                                onPress={clickai}
                             >
                                 <Text style={{ color: "#343434", fontSize: 16, fontWeight: "bold" }}>App information</Text>
 
@@ -141,6 +121,19 @@ export default function Setting({ clickhome, clicktransfer, clicklanguage, click
                                 <Text style={{ color: "#343434", fontSize: 16, fontWeight: "bold" }}>Customer care</Text>
 
                                 <Text style={{ color: "#979797", fontSize: 12, fontWeight: "bold" }}>19008989</Text>
+                            </TouchableOpacity>
+
+                            <TouchableOpacity
+                                activeOpacity={0.6}
+                                style={{ width: "100%", flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingBottom: 10, borderBottomColor: "#ECECEC", borderBottomWidth: 1 }}
+                                onPress={clicklogout}
+                            >
+                                <Text style={{ color: "#343434", fontSize: 16, fontWeight: "bold" }}>Logout</Text>
+
+                                <Image
+                                    source={require("../assets/right.png")}
+                                    style={{ width: 16, height: 16 }}
+                                />
                             </TouchableOpacity>
                         </View>
                     </View>
@@ -198,7 +191,46 @@ export default function Setting({ clickhome, clicktransfer, clicklanguage, click
                             marginTop: 10,
                         }}
                         />
+
                     </View>
+
+                    {logout && (
+                        <View style={{ position: "absolute", width: "100%", height: "100%", alignItems: "center", justifyContent: "center", backgroundColor: "#79797980" }}>
+                            <View style={{ borderRadius: 15, backgroundColor: "white", width: "80%", padding: 20, gap: 10 }}>
+                                <TouchableOpacity
+                                    style={{ position: "absolute", top: "1%", right: "3%", width: 20, height: 20, alignItems: "center", justifyContent: "center" }}
+                                    activeOpacity={0.6}
+                                    onPress={clicklogout}
+                                >
+                                    <Text style={{ fontSize: 17, color: "#898989" }}>X</Text>
+                                </TouchableOpacity>
+
+                                <View style={{ width: "100%", alignItems: "center" }}>
+                                    <Text style={{ color: "#343434", fontSize: 16, fontWeight: "bold" }}>
+                                        LOG OUT ?
+                                    </Text>
+                                </View>
+
+                                <View style={{ gap: 20, flexDirection: "row", alignItems: "center", paddingHorizontal: 20, justifyContent: "space-between" }}>
+                                    <TouchableOpacity
+                                        style={{ alignItems: "center", flex: 1, padding: 10, borderRadius: 15, backgroundColor: "#3629B7" }}
+                                        activeOpacity={0.6}
+                                        onPress={clicksignin}
+                                    >
+                                        <Text style={{ color: "#FFFFFF", fontSize: 14, fontWeight: "bold" }}>Yes</Text>
+                                    </TouchableOpacity>
+
+                                    <TouchableOpacity
+                                        style={{ alignItems: "center",flex: 1, padding: 10, borderRadius: 15, backgroundColor: "#3629B7" }}
+                                        activeOpacity={0.6}
+                                        onPress={clicklogout}
+                                    >
+                                        <Text style={{ color: "#FFFFFF", fontSize: 14, fontWeight: "bold" }}>No</Text>
+                                    </TouchableOpacity>
+                                </View>
+                            </View>
+                        </View>
+                    )}
                 </View>
             </View>
         </>

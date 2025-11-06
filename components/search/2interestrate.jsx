@@ -1,5 +1,4 @@
 import { Stack } from 'expo-router';
-import { useEffect, useState } from 'react';
 import { Dimensions, FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 const { width, height } = Dimensions.get('window');
@@ -19,21 +18,7 @@ const interestratedata = [
     { id: "12", interestkind: "Individual customers", deposit: "1m", rate: "4.50%" },
 ];
 
-export default function InterestRate({ clicksearch }) {
-
-    function getCurrentTime() {
-        const now = new Date();
-        const hours = String(now.getHours()).padStart(2, "0");
-        const minutes = String(now.getMinutes()).padStart(2, "0");
-        return `${hours}:${minutes}`;
-    }
-    const [time, setTime] = useState(getCurrentTime());
-
-    useEffect(() => {
-        setInterval(() => {
-            setTime(getCurrentTime());
-        }, 1000);
-    }, []);
+export default function InterestRate({ time, clicksearch }) {
 
     return (
         <>

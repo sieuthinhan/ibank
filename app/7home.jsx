@@ -1,5 +1,4 @@
 import { Stack } from 'expo-router';
-import { useEffect, useState } from 'react';
 import { Dimensions, FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 const { width, height } = Dimensions.get('window');
@@ -16,23 +15,7 @@ const data = [
     { id: '9', title: 'Beneficiary', image: require("../assets/contact.png") },
 ];
 
-export default function Home({ clicksetting, clicktransfer, clicklanguage, clicksearch, clickmessage, handleselect, select, sethome }) {
-
-    function getCurrentTime() {
-        const now = new Date();
-        const hours = String(now.getHours()).padStart(2, "0");
-        const minutes = String(now.getMinutes()).padStart(2, "0");
-        return `${hours}:${minutes}`;
-    }
-    const [time, setTime] = useState(getCurrentTime());
-
-    useEffect(() => {
-        setInterval(() => {
-            setTime(getCurrentTime());
-        }, 1000);
-    }, []);
-
-    
+export default function Home({ clickcreditcard, clickbeneficiary, clicksaveonline, clickpaythebill, clickmobileprepaid, clickwithdraw, clickaac, clicktransreport, time, clicksetting, clicktransfer, clicklanguage, clicksearch, clickmessage, handleselect, select, sethome }) {
 
     return (
         <>
@@ -71,7 +54,10 @@ export default function Home({ clicksetting, clicktransfer, clicklanguage, click
                             </Text>
                         </View>
 
-                        <View>
+                        <TouchableOpacity
+                            activeOpacity={0.6}
+                            
+                        >
                             <Image
                                 source={require("../assets/noti.png")}
                                 style={{ width: 26, height: 26 }}
@@ -81,7 +67,7 @@ export default function Home({ clicksetting, clicktransfer, clicklanguage, click
                                     3
                                 </Text>
                             </View>
-                        </View>
+                        </TouchableOpacity>
                     </View>
 
                     <View style={styles.signin3}>
@@ -113,6 +99,14 @@ export default function Home({ clicksetting, clicktransfer, clicklanguage, click
                                         onPress={() => {
                                             handleselect(item.id);
                                             if (item.title === "Transfer") clicktransfer();
+                                            if (item.title === "Transaction report") clicktransreport();
+                                            if (item.title === "Account and Card") clickaac();
+                                            if (item.title === "Withdraw") clickwithdraw();
+                                            if (item.title === "Mobile prepaid") clickmobileprepaid();
+                                            if (item.title === "Pay the bill") clickpaythebill();
+                                            if (item.title === "Save online") clicksaveonline();
+                                            if (item.title === "Beneficiary") clickbeneficiary();
+                                            if (item.title === "Credit card") clickcreditcard();
                                         }}
                                     >
                                         <View style={{ alignItems: "center" }}>

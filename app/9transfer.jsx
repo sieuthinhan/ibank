@@ -1,13 +1,10 @@
 import { Stack } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Dimensions, FlatList, Image, Pressable, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 const { width, height } = Dimensions.get('window');
 
-const carddata = [
-    { id: "1", card: "VISA **** **** **** 1234", balance: "10.000$" },
-    { id: "2", card: "VISA **** **** **** 5678", balance: "20.000$" },
-];
+
 
 const transactiondata = [
     { id: "1", image: require("../assets/cardwhite.png"), trans: "Transfer via card number" },
@@ -36,21 +33,7 @@ const branchdata = [
     { id: "1", branch: "New York" },
 ];
 
-export default function Transfer({ setbankselected, bankselected, clickhome, cardselected, setcardselected, name, setname, tobene, settobene, cardnumber, setcardnumber, amount, setamount, content, setcontent, clickconfirm1, clickconfirm2, balance, setbalance }) {
-
-    function getCurrentTime() {
-        const now = new Date();
-        const hours = String(now.getHours()).padStart(2, "0");
-        const minutes = String(now.getMinutes()).padStart(2, "0");
-        return `${hours}:${minutes}`;
-    }
-    const [time, setTime] = useState(getCurrentTime());
-
-    useEffect(() => {
-        setInterval(() => {
-            setTime(getCurrentTime());
-        }, 1000);
-    }, []);
+export default function Transfer({ carddata, time, setbankselected, bankselected, clickhome, cardselected, setcardselected, name, setname, tobene, settobene, cardnumber, setcardnumber, amount, setamount, content, setcontent, clickconfirm1, clickconfirm2, balance, setbalance }) {
 
     const [card, setcard] = useState(false)
     const selectcard = () => {

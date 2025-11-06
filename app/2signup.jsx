@@ -1,30 +1,16 @@
 import { Stack } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Dimensions, Image, Pressable, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 const { width, height } = Dimensions.get('window');
 
-export default function Signup({ clicksignin, name, setname, text, settext, password, setpassword }) {
+export default function Signup({ time, clicksignin, name, setname, text, settext, password, setpassword }) {
 
     const [checked, setchecked] = useState(false)
 
     const clickcheck = () => {
         setchecked(!checked)
     }
-
-    function getCurrentTime() {
-        const now = new Date();
-        const hours = String(now.getHours()).padStart(2, "0");
-        const minutes = String(now.getMinutes()).padStart(2, "0");
-        return `${hours}:${minutes}`;
-    }
-    const [time, setTime] = useState(getCurrentTime());
-
-    useEffect(() => {
-        setInterval(() => {
-            setTime(getCurrentTime());
-        }, 1000);
-    }, []);
 
     return (
         <>

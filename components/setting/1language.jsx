@@ -1,5 +1,5 @@
 import { Stack } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Dimensions, FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 const { width, height } = Dimensions.get('window');
@@ -17,26 +17,12 @@ const interestratedata = [
     { id: "10", image: require("../../assets/china.png"), country: "China" },
 ];
 
-export default function Language({ clicksearch, clicksetting }) {
+export default function Language({ time, clicksearch, clicksetting }) {
 
-    function getCurrentTime() {
-        const now = new Date();
-        const hours = String(now.getHours()).padStart(2, "0");
-        const minutes = String(now.getMinutes()).padStart(2, "0");
-        return `${hours}:${minutes}`;
-    }
-    const [time, setTime] = useState(getCurrentTime());
-
-    useEffect(() => {
-        setInterval(() => {
-            setTime(getCurrentTime());
-        }, 1000);
-    }, []);
-
-    const [select, setselect] = useState(false);
+    const [selectt, setselectt] = useState(false);
 
     const handletick = (item) => {
-        setselect(item)
+        setselectt(item)
     };
 
     return (
@@ -96,7 +82,7 @@ export default function Language({ clicksearch, clicksetting }) {
                                         <Text style={styles.country}>{item.country}</Text>
                                     </View>
 
-                                    {select === item.id && (
+                                    {selectt === item.id && (
                                         <Image
                                             source={require("../../assets/tick.png")}
                                             style={{ width: 16, height: 16 }}

@@ -1,5 +1,5 @@
 import { Stack } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Dimensions, FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import Otp from "../transfer/2otp";
 import Fingerprint from "./3fingerprint";
@@ -8,21 +8,7 @@ import Confirmsuccess from "./5confirmsuccess";
 
 const { width, height } = Dimensions.get('window');
 
-export default function Confirm2({ bankselected, clicktransfer, cardselected, tobene, cardnumber, amount, content }) {
-
-    function getCurrentTime() {
-        const now = new Date();
-        const hours = String(now.getHours()).padStart(2, "0");
-        const minutes = String(now.getMinutes()).padStart(2, "0");
-        return `${hours}:${minutes}`;
-    }
-    const [time, setTime] = useState(getCurrentTime());
-
-    useEffect(() => {
-        setInterval(() => {
-            setTime(getCurrentTime());
-        }, 1000);
-    }, []);
+export default function Confirm2({ time, bankselected, clicktransfer, cardselected, tobene, cardnumber, amount, content }) {
 
     const confirmbankdata = [
         { id: "1", title: "From", value: cardselected },
